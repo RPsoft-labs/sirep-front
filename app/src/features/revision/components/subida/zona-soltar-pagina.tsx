@@ -33,7 +33,7 @@ export function ZonaSoltarPagina() {
         </span>
         <p className="mt-6 text-title font-semibold text-ink">Suelta los reportes aquí</p>
         <p className="mt-2 text-base text-muted">
-          PDF, JPG, PNG o WebP · uno o varios a la vez · se suben y la IA los lee uno por uno
+          Imágenes JPG, PNG o WebP · una o varias a la vez · se suben y la IA las lee una por una
         </p>
       </div>
     </div>

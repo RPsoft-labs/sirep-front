@@ -117,7 +117,7 @@ export default function PaginaBandeja() {
         </h1>
         <p className="mt-2 text-base text-muted">
           {esSoloIngestor
-            ? "Sube los PDFs escaneados y verifica el estado de tus cargas (procesado, duplicado o error)."
+            ? "Sube las imágenes escaneadas y verifica el estado de tus cargas (procesado, duplicado o error)."
             : "Toma el siguiente reporte pendiente de la cola con reserva o revisa los campos dudosos junto al recorte del escaneo."}
         </p>
       </header>

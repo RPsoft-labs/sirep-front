@@ -26,7 +26,7 @@ const CODIGOS_NO_REINTENTABLES = [
 ];
 
 const TEXTOS_POR_CODIGO: Record<string, string> = {
-  formato_no_admitido: "Formato no admitido · solo PDF, JPG, PNG o WebP",
+  formato_no_admitido: "Formato no admitido · solo imágenes JPG, PNG o WebP",
   demasiadas_paginas: "El PDF tiene demasiadas páginas (máximo 4)",
   archivo_danado: "El archivo está dañado y no se pudo abrir",
   muy_grande: "El archivo supera el máximo de 10 MB",

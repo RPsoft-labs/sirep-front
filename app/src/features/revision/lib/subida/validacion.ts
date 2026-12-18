@@ -8,13 +8,11 @@
 import type { DatosArchivo, TipoArchivo } from "./tipos";
 
 export const TAMANO_MAXIMO_BYTES = 10 * 1024 * 1024;
-export const MENSAJE_FORMATO = "Formato no admitido · solo PDF, JPG, PNG o WebP";
+export const MENSAJE_FORMATO = "Formato no admitido · solo imágenes JPG, PNG o WebP";
 export const MENSAJE_TAMANO = "El archivo supera el máximo de 10 MB";
 export const MENSAJE_VACIO = "El archivo está vacío";
 
-const EXTENSIONES_PDF = ["pdf"];
 const EXTENSIONES_IMAGEN = ["jpg", "jpeg", "png", "webp"];
-const MIME_PDF = ["application/pdf"];
 const MIME_IMAGEN = ["image/jpeg", "image/png", "image/webp"];
 
 function extensionDe(nombre: string): string {
@@ -31,9 +29,6 @@ export function tipoDeArchivo(datos: Pick<DatosArchivo, "nombre" | "mime">): Tip
   const extension = extensionDe(datos.nombre);
   const mime = datos.mime.toLowerCase();
 
-  if (EXTENSIONES_PDF.includes(extension) && (mime === "" || MIME_PDF.includes(mime))) {
-    return "pdf";
-  }
   if (EXTENSIONES_IMAGEN.includes(extension) && (mime === "" || MIME_IMAGEN.includes(mime))) {
     return "imagen";
   }

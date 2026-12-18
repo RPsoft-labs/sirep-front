@@ -120,7 +120,7 @@ export function PanelSubida() {
                 Arrastra los archivos o <span className="text-petrol-700">elígelos</span>
               </span>
               <span className="block text-meta text-muted">
-                PDF, JPG, PNG o WebP · máx. 10 MB c/u
+                Imágenes JPG, PNG o WebP · máx. 10 MB c/u
               </span>
             </span>
           </button>
@@ -128,7 +128,7 @@ export function PanelSubida() {
             ref={entrada}
             type="file"
             multiple
-            accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
             className="sr-only"
             tabIndex={-1}
             aria-label="Elegir archivos de reportes"

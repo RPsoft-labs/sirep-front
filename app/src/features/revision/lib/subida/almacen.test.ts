@@ -11,8 +11,8 @@ const OK: RespuestaUpload = {
   totalPaginas: 2,
 };
 
-function pdf(nombre: string, contenido = nombre) {
-  return new File([contenido], nombre, { type: "application/pdf", lastModified: 5 });
+function img(nombre: string, contenido = nombre) {
+  return new File([contenido], nombre, { type: "image/jpeg", lastModified: 5 });
 }
 
 describe("almacén de subida", () => {
@@ -33,10 +33,10 @@ describe("almacén de subida", () => {
         return OK;
       },
     });
-    almacen.agregar([pdf("a.pdf"), pdf("b.pdf")]);
+    almacen.agregar([img("a.jpg"), img("b.jpg")]);
     almacen.establecerNumero(almacen.obtener().items[1].id, " 123 ");
     await almacen.esperarFin();
-    expect(orden).toEqual(["a.pdf:-", "b.pdf:123"]);
+    expect(orden).toEqual(["a.jpg:-", "b.jpg:123"]);
     expect(maximo).toBe(1);
     expect(almacen.obtener().items.map((i) => i.estado)).toEqual(["listo", "listo"]);
     expect(almacen.obtener().listos).toBe(2);
@@ -51,9 +51,9 @@ describe("almacén de subida", () => {
         return OK;
       },
     });
-    almacen.agregar([pdf("a.pdf"), pdf("copia.pdf")]);
+    almacen.agregar([img("a.jpg"), img("copia.jpg")]);
     await almacen.esperarFin();
-    expect(enviados).toEqual(["a.pdf"]);
+    expect(enviados).toEqual(["a.jpg"]);
     expect(almacen.obtener().items.map((i) => i.estado)).toEqual(["listo", "repetido"]);
   });
 
@@ -72,7 +72,7 @@ describe("almacén de subida", () => {
         return OK;
       },
     });
-    almacen.agregar([pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf")]);
+    almacen.agregar([img("a.jpg"), img("b.jpg"), img("c.jpg")]);
     await almacen.esperarFin();
     const items = almacen.obtener().items;
     expect(items.map((x) => x.estado)).toEqual(["duplicado", "error", "listo"]);
@@ -89,7 +89,7 @@ describe("almacén de subida", () => {
         return OK;
       },
     });
-    almacen.agregar([pdf("a.pdf")]);
+    almacen.agregar([img("a.jpg")]);
     await almacen.esperarFin();
     expect(almacen.obtener().items[0].estado).toBe("error");
     almacen.reintentar(almacen.obtener().items[0].id);
@@ -97,7 +97,7 @@ describe("almacén de subida", () => {
     expect(almacen.obtener().items[0].estado).toBe("listo");
   });
 
-  it("no llama al backend con un formato no admitido", async () => {
+  it("no llama al backend con un formato no admitido (incluyendo PDF)", async () => {
     let llamadas = 0;
     const almacen = crearAlmacenSubida({
       calcularHuella: async () => undefined,
@@ -106,17 +106,21 @@ describe("almacén de subida", () => {
         return OK;
       },
     });
-    almacen.agregar([new File(["x"], "factura.docx")]);
+    almacen.agregar([
+      new File(["x"], "reporte.pdf", { type: "application/pdf" }),
+      new File(["x"], "factura.docx"),
+    ]);
     await almacen.esperarFin();
     expect(llamadas).toBe(0);
     expect(almacen.obtener().items[0].fallo?.mensaje).toMatch(/Formato no admitido/);
+    expect(almacen.obtener().items[1].fallo?.mensaje).toMatch(/Formato no admitido/);
   });
 
   it("avisa a los oyentes en cada cambio", async () => {
     let avisos = 0;
     const almacen = crearAlmacenSubida({ calcularHuella: async () => undefined, subir: async () => OK });
     almacen.suscribir(() => (avisos += 1));
-    almacen.agregar([pdf("a.pdf")]);
+    almacen.agregar([img("a.jpg")]);
     await almacen.esperarFin();
     expect(avisos).toBeGreaterThanOrEqual(4);
   });

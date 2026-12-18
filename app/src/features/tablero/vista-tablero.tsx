@@ -289,7 +289,7 @@ export function VistaTablero() {
             <div className="px-5 py-4">
               <h2 className="text-base font-semibold text-ink">Avance por Ingestor</h2>
               <p className="mt-0.5 text-meta text-muted">
-                PDFs subidos, duplicados detectados y errores registrados por persona.
+                Imágenes escaneadas subidas, duplicados detectados y errores registrados por persona.
               </p>
             </div>
             <div className="overflow-x-auto border-t border-line scroll-fino">
@@ -297,7 +297,7 @@ export function VistaTablero() {
                 <thead>
                   <tr className="bg-sunken/70">
                     <th scope="col" className={CLASE_TH}>Ingestor</th>
-                    <th scope="col" className={CLASE_TH}>PDFs subidos</th>
+                    <th scope="col" className={CLASE_TH}>Escaneos subidos</th>
                     <th scope="col" className={CLASE_TH}>Duplicados</th>
                     <th scope="col" className={CLASE_TH}>Errores</th>
                     <th scope="col" className={CLASE_TH}>Horas activas</th>
